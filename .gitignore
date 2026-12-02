@@ -1,0 +1,5 @@
+# vidéos sources (472 Mo) : seules les versions converties sont publiées
+assets/videos/src/
+# polices démo / testing : en ligne, les polices viennent du kit web Adobe Fonts
+assets/fonts/
+.DS_Store
