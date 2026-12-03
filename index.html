@@ -192,6 +192,8 @@
   .tvfull { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; padding: 3vh 3vw; background: rgba(5, 8, 28, .9);
     opacity: 0; pointer-events: none; transition: opacity .3s; }
   .tvfull.on { opacity: 1; pointer-events: auto; }
+  @supports (height: 100dvh) { .tvfull { inset: auto; left: 0; top: 0; width: 100vw; height: 100dvh; } } /* téléphone : centré dans la partie visible, pas derrière la barre d'adresse */
+  body.touch .tvfull .bar .kbd { display: none; } /* pas de touche « Échap » au doigt */
   .tvfull .wrap { display: flex; flex-direction: column; align-items: center; gap: 22px; transform: scale(.85); transition: transform .45s cubic-bezier(.2,1.3,.4,1); }
   .tvfull.on .wrap { transform: none; }
   .tvfull .tv { width: min(1080px, 92vw, (82vh - 90px) * 1.62); padding: 18px; border-width: 4px; border-radius: 26px; }
@@ -1921,7 +1923,7 @@ function openTV(i) {
   if (gal) { $('tvPrev').addEventListener('click', () => tvStep(-1)); $('tvNext').addEventListener('click', () => tvStep(1)); }
   const scr = wrap.querySelector('.scr'), vid = wrap.querySelector('video'), pic = wrap.querySelector('img');
   scr.classList.add('boot');
-  $('tvFull').classList.add('on'); $('tvFull').setAttribute('aria-hidden', 'false'); tvOpen = true;
+  $('tvFull').classList.add('on'); $('tvFull').setAttribute('aria-hidden', 'false'); tvOpen = true; tvOpenedAt = performance.now();
   TVSound.burst(380);
   if (vid) { vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); vid.addEventListener('loadedmetadata', fitTV, { once: true }); } // lecture auto ; en dernier recours sans le son
   if (pic) pic.addEventListener('load', fitTV, { once: true });
@@ -1945,7 +1947,7 @@ function openContact(i) {
         <button class="btn main" type="submit">Envoyer ✉</button>
       </form></div></div>
     <div class="bar"><div class="tvplate"><b>Contact</b><em>réponse sous 48 h</em></div><button class="btn" type="button" id="tvClose"><span class="kbd">Échap</span> Fermer</button></div>`;
-  $('tvFull').classList.add('on'); $('tvFull').setAttribute('aria-hidden', 'false'); tvOpen = true;
+  $('tvFull').classList.add('on'); $('tvFull').setAttribute('aria-hidden', 'false'); tvOpen = true; tvOpenedAt = performance.now();
   TVSound.burst(380); fitTV();
   if (document.fullscreenEnabled && !document.fullscreenElement) $('tvFull').requestFullscreen({ navigationUI: 'hide' }).then(fitTV).catch(() => {});
   const form = $('tvMail');
@@ -1968,6 +1970,7 @@ function tvStep(d) {
   TVSound.burst(220);
 }
 /** Écran aux proportions exactes de la vidéo, le plus grand possible dans la fenêtre (cadre bois + bandeau du titre déduits). */
+let tvOpenedAt = 0;
 function fitTV() {
   if (!tvOpen) return;
   const scr = $('tvFullWrap').querySelector('.scr'); if (!scr) return;
@@ -1975,11 +1978,13 @@ function fitTV() {
   const mw = m?.videoWidth || m?.naturalWidth, mh = m?.videoHeight || m?.naturalHeight;
   const ar = mw ? mw / mh : v.contact ? (v.aspect || 4 / 3) : v.vertical ? 9 / 16 : 16 / 9;
   const FRAME = 2 * (10 + 3 + 10), BAR = 40 + 12, M = 16; // padding + bordure + liseré de l'écran ; bandeau ; marge
-  const aw = innerWidth - 2 * M - FRAME, ah = innerHeight - 2 * M - FRAME - BAR;
+  const vv = window.visualViewport, W = vv ? vv.width : innerWidth, H = vv ? vv.height : innerHeight; // téléphone : zone réellement visible (barres du navigateur exclues)
+  const aw = W - 2 * M - FRAME, ah = H - 2 * M - FRAME - BAR;
   const w = Math.floor(Math.min(aw, ah * ar)), h = Math.floor(w / ar);
   scr.style.width = `${w}px`; scr.style.height = `${h}px`;
 }
-addEventListener('resize', fitTV);
+addEventListener('resize', fitTV); window.visualViewport?.addEventListener('resize', fitTV);
+addEventListener('orientationchange', () => setTimeout(fitTV, 300));
 // Échap en plein écran navigateur : le navigateur quitte le plein écran (la touche n'arrive pas à la page) → on ferme la télé
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tvOpen) closeTV(); else fitTV(); });
 function closeTV() {
@@ -1991,7 +1996,10 @@ function closeTV() {
   setTimeout(() => { if (!tvOpen) $('tvFullWrap').innerHTML = ''; }, 320);
   if (radioWasOn && !state.radio) toggle('radio');
 }
-$('tvFull').addEventListener('click', (e) => { if (e.target === $('tvFull') || e.target === $('tvFullWrap')) closeTV(); });
+$('tvFull').addEventListener('click', (e) => {
+  if (performance.now() - tvOpenedAt < 500) return; // au doigt, le « clic » du toucher qui a ouvert la télé retombe sur le fond : ne pas refermer aussitôt
+  if (e.target === $('tvFull') || e.target === $('tvFullWrap')) closeTV();
+});
 
 // =====================================================================  cabine VIDEO : télévisions rétro en 3D, accrochées dans le cockpit
 // Coordonnées du cockpit : caméra à l'origine, regard vers -z (légèrement baissé). Les télés sont fixées :
