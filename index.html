@@ -11,13 +11,16 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bertrand Lefèvre — portfolio">
 <meta property="og:description" content="Spots publicitaires, motion et graphic design : embarquez à bord des dirigeables.">
-<meta property="og:image" content="og-image.jpg">
+<meta property="og:image" content="https://bertrandlefevre.com/og-image.jpg">
+<meta property="og:url" content="https://bertrandlefevre.com/">
+<link rel="canonical" href="https://bertrandlefevre.com/">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Portfolio aérien — inspiré de bruno-simon.com, dans la scène des zeppelins (VIDEO / GRAPHIC DESIGN / CONTACT).
      On pilote depuis la cabine de son propre zeppelin et on monte à bord des trois autres. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="assets/fonts/AkiraExpanded-Demo.otf" as="font" type="font/otf" crossorigin>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/xni5wpp.css"> <!-- Adobe Fonts : Owners Wide Black (titres) + Forma DJR Micro 400/700 -->
 <link rel="preload" href="assets/fonts/FormaDJRMicro-Regular-Testing.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="assets/fonts/FormaDJRMicro-Bold-Testing.otf" as="font" type="font/otf" crossorigin>
 <script type="importmap">
@@ -27,14 +30,11 @@
 } }
 </script>
 <style>
-  /* typographie : titres = Akira Expanded (super gras) ; sous-titres = Forma DJR Bold (graisses 600–900) ; texte courant = Forma DJR Regular (100–550) */
-  @font-face { font-family: 'Akira Expanded'; src: url('assets/fonts/AkiraExpanded-Demo.otf') format('opentype'); font-weight: 100 900; font-display: block; }
-  @font-face { font-family: 'Forma DJR'; src: url('assets/fonts/FormaDJRMicro-Regular-Testing.otf') format('opentype'); font-weight: 100 550; font-display: block; }
-  @font-face { font-family: 'Forma DJR'; src: url('assets/fonts/FormaDJRMicro-Bold-Testing.otf') format('opentype'); font-weight: 551 900; font-display: block; }
+  /* typographie (Adobe Fonts) : titres = Owners Wide Black (800) ; sous-titres = Forma DJR Micro Bold (700) ; texte courant = Forma DJR Micro Regular (400) */
   :root {
     --night: #0d1640; --panel: rgba(13, 20, 58, .9); /* pas de backdrop-filter au-dessus du canvas WebGL : provoque des clignotements noirs (Chromium/Electron, macOS) */ --line: rgba(220, 228, 255, .16);
     --fg: #eef0ff; --dim: #a9b2e0; --warm: #ffc86b;
-    --ui: 'Forma DJR', system-ui, sans-serif; --display: 'Akira Expanded', 'Forma DJR', sans-serif;
+    --ui: 'forma-djr-micro', system-ui, sans-serif; --display: 'owners-wide', 'forma-djr-micro', sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--night); color: var(--fg); font: 500 15px/1.4 var(--ui); user-select: none; -webkit-font-smoothing: antialiased; }
@@ -65,7 +65,7 @@
   .prompt { position: fixed; left: 50%; top: 70px; transform: translate(-50%, calc(-100% - 100px)); display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; border: 0; cursor: pointer;
     background: var(--panel); box-shadow: 0 0 0 2px var(--accent, var(--warm)), 0 10px 30px rgba(0,0,30,.5); font: 600 16px/1 var(--ui); transition: transform .35s cubic-bezier(.3,1.5,.5,1); }
   .prompt.on { transform: translate(-50%, 0); }
-  .prompt b { font: 400 17px/1 var(--display); color: var(--accent, var(--warm)); letter-spacing: .02em; }
+  .prompt b { font: 800 17px/1 var(--display); text-transform: uppercase; color: var(--accent, var(--warm)); letter-spacing: .02em; }
   .toast { position: fixed; left: 50%; top: 126px; transform: translateX(-50%); padding: 8px 14px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   .toast.on { opacity: 1; }
 
@@ -76,7 +76,7 @@
   .cabin::before { content: ''; height: 6px; background: var(--accent); flex: none; }
   .cabin header { padding: 16px 20px 10px; }
   .cabin header small { color: var(--dim); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
-  .cabin h2 { margin: 4px 0 6px; font: 400 34px/1 var(--display); color: var(--accent); letter-spacing: .02em; }
+  .cabin h2 { margin: 4px 0 6px; font: 800 34px/1 var(--display); text-transform: uppercase; color: var(--accent); letter-spacing: .02em; }
   .cabin header p { margin: 0; color: var(--dim); }
   .cabin .body { flex: 1; overflow: auto; padding: 6px 20px 16px; user-select: text; }
   .cabin footer { padding: 12px 20px 16px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -91,11 +91,11 @@
   .cards.two .card .th { aspect-ratio: 1; }
   .card .th span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,18,53,.55); font-size: 18px; padding-left: 3px; }
   .card .tx { padding: 10px 12px 12px; }
-  .card .tx b { display: block; font: 400 18px/1.1 var(--display); letter-spacing: .02em; }
+  .card .tx b { display: block; font: 800 18px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
   .card .tx em { font-style: normal; font-size: 12px; color: var(--dim); }
   .form { display: grid; gap: 10px; margin-top: 14px; }
   .form input, .form textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.06); color: var(--fg); font: 500 14px/1.4 var(--ui); resize: vertical; }
-  .mail { display: block; margin: 8px 0 4px; font: 400 clamp(22px, 5vw, 30px)/1.1 var(--display); color: var(--fg); text-decoration: none; word-break: break-all; }
+  .mail { display: block; margin: 8px 0 4px; font: 800 clamp(22px, 5vw, 30px)/1.1 var(--display); text-transform: uppercase; color: var(--fg); text-decoration: none; word-break: break-all; }
   .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
   /* Écrans */
@@ -111,7 +111,7 @@
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .cmds { position: fixed; left: 18px; bottom: 18px; display: none; flex-direction: column; gap: 3px; padding: 10px 10px 8px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,30,.45); }
   .cmds.on { display: flex; }
-  .cmds b { font: 400 14px/1 var(--display); letter-spacing: .03em; color: #1130bc; margin: 0 0 4px 2px; }
+  .cmds b { font: 800 14px/1 var(--display); text-transform: uppercase; letter-spacing: .03em; color: #1130bc; margin: 0 0 4px 2px; }
   /* une ligne par paire de commandes : libellé à gauche, touches cliquables à droite */
   .cmds .row { display: flex; align-items: center; gap: 3px; }
   .cmds .row > span { flex: 1; min-width: 0; padding: 0 10px 0 2px; font-size: 12.5px; color: var(--dim); white-space: nowrap; }
@@ -130,7 +130,7 @@
   .cabin.compact.on { transform: translate(-50%, 0); }
   /* collision : la marche arrière clignote en haut au centre */
   .bumpHint { position: fixed; top: 176px; left: 50%; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 14px;
-    background: rgba(214, 58, 53, .92); color: #fff; font: 700 17px/1 "Forma DJR", sans-serif; letter-spacing: .02em; pointer-events: none;
+    background: rgba(214, 58, 53, .92); color: #fff; font: 700 17px/1 "forma-djr-micro", sans-serif; letter-spacing: .02em; pointer-events: none;
     box-shadow: 0 0 0 3px rgba(255,255,255,.25), 0 8px 30px rgba(214,58,53,.55); opacity: 0; transform: translate(-50%, -12px) scale(.96); transition: opacity .18s, transform .18s; }
   .bumpHint .kbd { background: #fff; color: #b3261e; border-color: #fff; font-weight: 700; }
   .bumpHint.on { opacity: 1; transform: translate(-50%, 0); animation: bumpPulse .6s ease-in-out infinite alternate; }
@@ -184,7 +184,7 @@
   .tv.v .side { width: auto; height: 34px; flex-direction: row; padding: 0 6px; }
   .tv.v .knob { width: 24px; } .tv.v .slats { width: auto; height: 70%; min-height: 0; background: repeating-linear-gradient(90deg, #2a160e 0 2px, transparent 2px 5px); }
   .tvplate { display: grid; justify-items: center; gap: 2px; padding: 5px 12px 6px; border-radius: 8px; background: #2a231e; border: 2px solid #8b7a66; box-shadow: 0 4px 10px rgba(0,0,20,.35); max-width: 100%; }
-  .tvplate b { font: 400 14px/1 var(--display); color: #efe2c8; letter-spacing: .04em; white-space: nowrap; }
+  .tvplate b { font: 800 14px/1 var(--display); text-transform: uppercase; color: #efe2c8; letter-spacing: .04em; white-space: nowrap; }
   .tvplate em { font: 500 11px/1.1 var(--ui); font-style: normal; color: #cbbfa9; text-align: center; }
   @media (max-width: 640px) { .tvwall { grid-template-columns: 1fr 1fr; } .tvslot[data-area] { grid-column: auto; grid-row: auto; } }
 
@@ -211,7 +211,7 @@
   .tvfull .scr.crtform { background: radial-gradient(ellipse at center, #2e2b78, #0e0d2c 75%); overflow: auto; }
   .tvfull .scr.crtform.boot form { animation: crt .55s cubic-bezier(.2,.9,.3,1) both; }
   .crtform form { position: relative; z-index: 1; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 16px); padding: clamp(18px, 5%, 60px) clamp(22px, 8%, 110px); color: #f1f0fe; user-select: text; }
-  .crtform h3 { margin: 0; font: 400 clamp(28px, 6vh, 64px)/1 var(--display); letter-spacing: .03em; text-shadow: 0 0 18px #7973ef; }
+  .crtform h3 { margin: 0; font: 800 clamp(28px, 6vh, 64px)/1 var(--display); text-transform: uppercase; letter-spacing: .03em; text-shadow: 0 0 18px #7973ef; }
   .crtform .who { margin: 0; color: #d3d1fb; font-size: clamp(13px, 1.8vh, 18px); } .crtform .who a { color: #fff; }
   .crtform .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .crtform label { display: flex; flex-direction: column; gap: 6px; font: 600 clamp(12px, 1.6vh, 15px)/1 var(--ui); color: #d3d1fb; letter-spacing: .04em; text-transform: uppercase; }
@@ -245,7 +245,7 @@
   .skymap .routes line { stroke: rgba(255,234,170,.55); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; animation: route 1.6s linear infinite; }
   @keyframes route { to { stroke-dashoffset: -22; } }
   .skymap header { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px; text-align: center; }
-  .skymap header b { font: 400 50px/1 var(--display); letter-spacing: .02em; white-space: nowrap; /* taille et position ajustées en JS : même hauteur que le logo, sur la même ligne */ color: #1130bc; text-shadow: none; }
+  .skymap header b { font: 800 50px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; /* taille et position ajustées en JS : même hauteur que le logo, sur la même ligne */ color: #1130bc; text-shadow: none; }
   .skymap header span { font-size: 14px; color: var(--dim); }
   .skymap footer { position: absolute; bottom: 22px; left: 22px; font-size: 13px; color: var(--dim); display: flex; gap: 8px; align-items: center; }
   .skymap .pin { position: absolute; left: 0; top: 0; border: 0; background: none; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; margin: -48px 0 0 -48px; width: 96px; overflow: visible; }
@@ -256,7 +256,7 @@
   .skymap .pin .ring { position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--c); animation: ping 2s ease-out infinite; }
   @keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(2.1); opacity: 0; } }
   .skymap .pin .tag { display: grid; justify-items: center; gap: 2px; padding: 6px 12px 7px; border-radius: 10px; background: var(--panel); border: 2px solid var(--c); white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,30,.5); }
-  .skymap .pin .tag b { font: 400 16px/1 var(--display); letter-spacing: .04em; color: var(--c); filter: brightness(1.2); }
+  .skymap .pin .tag b { font: 800 16px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; color: var(--c); filter: brightness(1.2); }
   .skymap .pin .tag em { font: 500 11px/1 var(--ui); font-style: normal; color: var(--dim); }
   @media (max-width: 900px) { .skymap footer { display: none; } }
   .skymap .pin:hover .dot, .skymap .pin:focus-visible .dot { transform: scale(1.18); }
@@ -265,10 +265,11 @@
     background: linear-gradient(#5a524a, #3c3630); border: 2px solid #8b7a66; box-shadow: 0 12px 40px rgba(0,0,30,.5);
     transform: translateX(calc(-100% - 40px)); transition: transform .5s cubic-bezier(.2,1,.3,1); }
   body.radio-on .spotify { transform: none; }
-  .spotify b { position: absolute; left: 12px; top: -9px; display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: #3c3630; border: 1px solid #8b7a66; font: 400 11px/1 var(--display); letter-spacing: .05em; color: #efe2c8; }
+  .spotify b { position: absolute; left: 12px; top: -9px; display: flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 6px; background: #3c3630; border: 1px solid #8b7a66; font: 800 11px/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: #efe2c8; }
   .spotify b i { width: 8px; height: 8px; border-radius: 50%; background: #ff5a3c; box-shadow: 0 0 8px #ff5a3c; }
   .spotify small { font: 500 10px/1 var(--ui); color: #cbbfa9; letter-spacing: 0; }
   .spotify iframe, .spotify #spotifyEmbed { display: block; width: 100%; height: 80px; border: 0; border-radius: 10px; }
+.hud-off :is(#brand, #radar, #toast, #cmds, #bumpHint, #prompt, #spotify, #skymap, #cabin) { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; transition: opacity .25s, visibility 0s .25s !important; }
 </style>
 </head>
 <body>
@@ -286,9 +287,9 @@
     <div class="row"><span>boost</span><button type="button" data-hold="boost" title="boost (maintenir)"><span class="kbd">Espace</span></button></div>
     <div class="row"><span>gauche · droite</span><button type="button" data-hold="l" title="tourner à gauche"><span class="kbd">←</span></button><button type="button" data-hold="r" title="tourner à droite"><span class="kbd">→</span></button></div>
     <div class="row"><span>map</span><button type="button" data-action="map" title="revenir à la map"><span class="kbd">Tab</span></button></div>
-    <div class="row opts"><button type="button" data-toggle="view" title="revenir à la vue cabine (première personne)"><span class="kbd">Enter</span>vue cabine</button><button type="button" data-toggle="radio" title="radio"><span class="kbd">R</span>radio</button><button type="button" data-toggle="lights" title="phares"><span class="kbd">L</span>phares</button></div>
+    <div class="row opts"><button type="button" data-toggle="view" title="revenir à la vue cabine (première personne)"><span class="kbd">Enter</span>vue cabine</button><button type="button" data-toggle="radio" title="radio"><span class="kbd">R</span>radio</button><button type="button" data-toggle="lights" title="phares"><span class="kbd">L</span>phares</button><button type="button" data-action="hud" title="masquer l’interface (H pour la réafficher)"><span class="kbd">H</span>masquer</button></div>
   </nav>
-  <p class="sr-only">Commandes : le zeppelin avance tout seul, Maj pour reculer, flèches haut et bas monter et descendre, Espace boost, flèches gauche et droite tourner, touchez un autre zeppelin pour monter à bord, E pour en redescendre, Enter vue cabine ou vue extérieure, R radio. Chaque commande a aussi son bouton ou levier sur le pupitre.</p>
+  <p class="sr-only">Commandes : le zeppelin avance tout seul, Maj pour reculer, flèches haut et bas monter et descendre, Espace boost, flèches gauche et droite tourner, touchez un autre zeppelin pour monter à bord, E pour en redescendre, Enter vue cabine ou vue extérieure, R radio, H masquer ou afficher l'interface. Chaque commande a aussi son bouton ou levier sur le pupitre.</p>
   <div class="bumpHint" id="bumpHint" aria-hidden="true" role="status"><span class="kbd">Maj ⇧</span> Marche arrière</div>
   <button class="prompt" id="prompt" type="button"><span class="kbd" id="promptKey">↑</span> <span id="promptText">Touchez pour monter à bord de</span> <b id="promptName"></b></button>
 
@@ -321,7 +322,8 @@ const ss = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
 
-await Promise.all([document.fonts.load('100px "Akira Expanded"'), document.fonts.load('700 100px "Forma DJR"'), document.fonts.load('400 100px "Forma DJR"')]).catch(() => {});
+
+await Promise.all([document.fonts.load('800 100px "owners-wide"'), document.fonts.load('700 100px "forma-djr-micro"'), document.fonts.load('400 100px "forma-djr-micro"')]).catch(() => {});
 
 // =====================================================================  rendu
 const canvas = $('c');
@@ -605,7 +607,7 @@ function buildVideo() {
   const L = 26, R = 8.4, G = new THREE.Group();
   // t = 0 queue → 1 nez ; ventre maximal vers 60 % (côté nez), nez bien rond
   const prof = (t) => Math.pow(Math.sin(Math.PI * Math.pow(t, 1.32)), 0.55);
-  const env = envelope({ L, R, profile: prof, steps: 10, radial: 14, color: '#a5522f', label: 'VIDEO', font: { family: '"Akira Expanded"' }, textColor: '#f4e2e2', hFrac: 1.3, maxFrac: 0.8, centerT: 0.55 });
+  const env = envelope({ L, R, profile: prof, steps: 10, radial: 14, color: '#a5522f', label: 'VIDEO', font: { family: '"owners-wide"', weight: 800 }, textColor: '#f4e2e2', hFrac: 1.3, maxFrac: 0.8, centerT: 0.55 });
   G.add(env.mesh);
   const frameMat = std('#4e3226', { metalness: 0.2 }), panelMat = std('#8e5a3c'), metal = std('#4a3c36', { metalness: 0.35, roughness: 0.55 });
   // dérives haute et basse : hexagones irréguliers en cadre, collés au bout de la queue et qui la dépassent
@@ -648,7 +650,7 @@ function buildVideo() {
 function buildGraphic() {
   const L = 38, R = 10.3, G = new THREE.Group();
   const prof = (t) => { const x = 2 * t - 1, n = x > 0 ? 3.6 : 4.6; return Math.pow(1 - Math.pow(Math.abs(x), n), 1 / n); };
-  const env = envelope({ L, R, profile: prof, steps: 9, radial: 12, color: '#2a3468', lines: ['GRAPHIC', 'DESIGN'], font: { family: '"Akira Expanded"' }, textColor: '#d6deee', hFrac: 0.9, maxFrac: 0.54, centerT: 0.57,
+  const env = envelope({ L, R, profile: prof, steps: 9, radial: 12, color: '#2a3468', lines: ['GRAPHIC', 'DESIGN'], font: { family: '"owners-wide"', weight: 800 }, textColor: '#d6deee', hFrac: 0.9, maxFrac: 0.54, centerT: 0.57,
     ts: [0, 0.012, 0.035, 0.075, 0.13, 0.25, 0.4, 0.55, 0.7, 0.82, 0.885, 0.935, 0.97, 0.99, 1] });
   G.add(env.mesh);
   const frameMat = std('#1c2350', { metalness: 0.2 }), panelMat = std('#283266'), metal = std('#3a3f58', { metalness: 0.4, roughness: 0.55 });
@@ -690,7 +692,7 @@ const EMI_CONTACT = 0.45;
 function buildContact() {
   const L = 32, R = 4.5, G = new THREE.Group();
   const prof = (t) => { const x = 2 * t - 1; return x > 0 ? Math.pow(1 - Math.pow(x, 1.55), 0.66) : Math.pow(1 - Math.pow(-x, 1.9), 0.62); };
-  const env = envelope({ L, R, profile: prof, steps: 14, radial: 18, color: '#7973ef', label: 'CONTACT', font: { family: '"Akira Expanded"' }, textColor: '#e2dcfb', hFrac: 1.35, maxFrac: 0.76, centerT: 0.5,
+  const env = envelope({ L, R, profile: prof, steps: 14, radial: 18, color: '#7973ef', label: 'CONTACT', font: { family: '"owners-wide"', weight: 800 }, textColor: '#e2dcfb', hFrac: 1.35, maxFrac: 0.76, centerT: 0.5,
     mat: { roughness: 0.3, metalness: 0.12 } });
   // la nuit rendait le ballon bleu nuit : un léger auto-éclairage de sa propre texture le ramène à la teinte #7973ef
   env.mesh.material.emissive.set('#ffffff'); env.mesh.material.emissiveMap = env.mesh.material.map; env.mesh.material.emissiveIntensity = EMI_CONTACT; env.mesh.material.needsUpdate = true;
@@ -737,7 +739,7 @@ const BL_LOGO = { w: 98.2068, h: 96.6496, d: 'M0,0v96.6496h18.7125V23.5181h14.01
 function buildOwn() {
   const L = 24, R = 5.2, G = new THREE.Group();
   const prof = (t) => { const x = 2 * t - 1; return Math.pow(1 - Math.pow(Math.abs(x), x > 0 ? 2.4 : 2.0), 0.55); };
-  const env = envelope({ L, R, profile: prof, steps: 12, radial: 12, color: '#ddb40b', label: 'BERTRAND', logo: BL_LOGO, font: { family: '"Akira Expanded"' }, textColor: '#ffffff', hFrac: 0.95, maxFrac: 0.5, centerT: 0.52 });
+  const env = envelope({ L, R, profile: prof, steps: 12, radial: 12, color: '#ddb40b', label: 'BERTRAND', logo: BL_LOGO, font: { family: '"owners-wide"', weight: 800 }, textColor: '#ffffff', hFrac: 0.95, maxFrac: 0.5, centerT: 0.52 });
   G.add(env.mesh);
   const frameMat = std('#6e5404'), panelMat = std('#e8c22a'), metal = std('#4a4436', { metalness: 0.4, roughness: 0.55 });
   const x0 = -L / 2 + 4.5, pts = [[1.2, 0], [-3.6, 0], [-4.4, 3.4], [-1.4, 3.4]];
@@ -952,16 +954,16 @@ function labelTexture(key, label) {
   g.strokeStyle = '#c9a05a'; g.lineWidth = 8; roundRect(g, 10, 10, 364, 236, 25); g.stroke();
   g.textAlign = 'center'; g.textBaseline = 'middle';
   if (key) {
-    let ks = 66; g.font = `700 ${ks}px "Forma DJR", sans-serif`;
-    while (g.measureText(key).width > 250 && ks > 40) { ks -= 2; g.font = `700 ${ks}px "Forma DJR", sans-serif`; }
+    let ks = 66; g.font = `700 ${ks}px "forma-djr-micro", sans-serif`;
+    while (g.measureText(key).width > 250 && ks > 40) { ks -= 2; g.font = `700 ${ks}px "forma-djr-micro", sans-serif`; }
     const kw = Math.max(96, g.measureText(key).width + 44);
     g.fillStyle = 'rgba(0,0,0,.5)'; roundRect(g, 192 - kw / 2, 34, kw, 98, 18); g.fill();
     g.fillStyle = '#f4ead6'; roundRect(g, 192 - kw / 2, 26, kw, 94, 18); g.fill();
     g.fillStyle = '#1d1712'; g.fillText(key, 192, 75);
   }
   g.fillStyle = '#ffd88f';
-  let fs = key ? 62 : 70; g.font = `600 ${fs}px "Forma DJR", sans-serif`;
-  while (g.measureText(label).width > 340 && fs > 30) { fs -= 2; g.font = `600 ${fs}px "Forma DJR", sans-serif`; }
+  let fs = key ? 62 : 70; g.font = `600 ${fs}px "forma-djr-micro", sans-serif`;
+  while (g.measureText(label).width > 340 && fs > 30) { fs -= 2; g.font = `600 ${fs}px "forma-djr-micro", sans-serif`; }
   g.fillText(label, 192, key ? 184 : 128);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return t;
@@ -976,9 +978,9 @@ function dialTexture(title, marks) {
     g.lineWidth = big ? 6 : 3;
     g.beginPath(); g.moveTo(128 + Math.cos(a) * 112, 128 - Math.sin(a) * 112); g.lineTo(128 + Math.cos(a) * (big ? 86 : 98), 128 - Math.sin(a) * (big ? 86 : 98)); g.stroke();
   }
-  g.fillStyle = '#2b1d18'; g.font = '700 30px "Forma DJR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#2b1d18'; g.font = '700 30px "forma-djr-micro", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   marks.forEach((m, i) => { const a = Math.PI * 0.5 + 2.2 - (i / (marks.length - 1)) * 4.4; g.fillText(m, 128 + Math.cos(a) * 66, 128 - Math.sin(a) * 66); });
-  g.font = '700 26px "Forma DJR", sans-serif'; g.fillStyle = '#8a2a20'; g.fillText(title, 128, 190);
+  g.font = '700 26px "forma-djr-micro", sans-serif'; g.fillStyle = '#8a2a20'; g.fillText(title, 128, 190);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 function grilleTexture() {
@@ -998,7 +1000,7 @@ function archTexture(text) {
   const shape = (inset) => { g.beginPath(); g.moveTo(20 + inset, 250 - inset); g.lineTo(20 + inset, 150); g.quadraticCurveTo(256, 10 + inset * 1.6, 492 - inset, 150); g.lineTo(492 - inset, 250 - inset); g.closePath(); };
   shape(0); g.fillStyle = '#2a231e'; g.fill();
   g.lineWidth = 10; g.strokeStyle = '#8b7a66'; shape(6); g.stroke();
-  g.fillStyle = '#efe2c8'; g.font = '400 64px "Akira Expanded", "Forma DJR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#efe2c8'; g.font = '800 64px \"owners-wide\", "forma-djr-micro", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const total = g.measureText(text).width, R = 520, cx = 256, cy = 150 + R - 40;
   let a = -total / 2 / R;
   for (const ch of text) {
@@ -1014,7 +1016,7 @@ function compassTexture() {
   g.fillStyle = '#efe0bd'; g.beginPath(); g.arc(128, 128, 124, 0, Math.PI * 2); g.fill();
   g.strokeStyle = '#2b1d18'; g.lineWidth = 4;
   for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, r0 = i % 4 ? 104 : 94; g.beginPath(); g.moveTo(128 + Math.sin(a) * 116, 128 - Math.cos(a) * 116); g.lineTo(128 + Math.sin(a) * r0, 128 - Math.cos(a) * r0); g.stroke(); }
-  g.fillStyle = '#2b1d18'; g.font = '700 40px "Forma DJR", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#2b1d18'; g.font = '700 40px "forma-djr-micro", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   [['N', 0], ['E', 1], ['S', 2], ['W', 3]].forEach(([l, i]) => { const a = (i / 4) * Math.PI * 2; g.fillText(l, 128 + Math.sin(a) * 70, 128 - Math.cos(a) * 70); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
@@ -1070,11 +1072,11 @@ const RADAR = (() => {
       g.globalAlpha = glow; g.fillStyle = b.col; g.shadowColor = b.col; g.shadowBlur = 18;
       g.beginPath(); g.ellipse(px, py, 11, 6, 0, 0, Math.PI * 2); g.fill();
       if (b.me) { g.strokeStyle = b.col; g.lineWidth = 2; g.beginPath(); g.arc(px, py, 16 + 6 * Math.sin(t * 5), 0, Math.PI * 2); g.stroke(); }
-      g.shadowBlur = 0; g.globalAlpha = Math.min(1, glow + 0.25); g.fillStyle = '#c8ffd8'; g.font = '700 21px "Forma DJR", sans-serif';
+      g.shadowBlur = 0; g.globalAlpha = Math.min(1, glow + 0.25); g.fillStyle = '#c8ffd8'; g.font = '700 21px "forma-djr-micro", sans-serif';
       g.fillText(b.me ? `${b.name} · VOUS` : b.name, px, py + 24); g.globalAlpha = 1;
     }
-    g.fillStyle = '#9dffbf'; g.font = '700 16px "Forma DJR", sans-serif'; g.fillText('N', cx, cy - R - 12);
-    g.textAlign = 'left'; g.font = '600 15px "Forma DJR", sans-serif'; g.fillStyle = 'rgba(160,255,190,.85)'; g.fillText('RADAR · MAP', 14, 20);
+    g.fillStyle = '#9dffbf'; g.font = '700 16px "forma-djr-micro", sans-serif'; g.fillText('N', cx, cy - R - 12);
+    g.textAlign = 'left'; g.font = '600 15px "forma-djr-micro", sans-serif'; g.fillStyle = 'rgba(160,255,190,.85)'; g.fillText('RADAR · MAP', 14, 20);
     g.textAlign = 'right'; g.fillText('clic / Tab ▸ carte', W - 14, H - 16);
     // lignes de balayage CRT
     g.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < H; y += 3) g.fillRect(0, y, W, 1);
@@ -1360,7 +1362,7 @@ function layoutDash() {
 }
 function setCockpit(theme) {
   if (cockpit) { camera.remove(cockpit.group); cockpit.group.traverse((o) => { o.geometry?.dispose(); }); }
-  cockpit = buildCockpit(theme);
+  cockpit = buildCockpit(theme); cockpit.theme = theme;
   camera.add(cockpit.group);
   layoutDash();
 }
@@ -1575,7 +1577,7 @@ const keys = { f: false, b: false, u: false, d: false, l: false, r: false, boost
 const KEYMAP = { ArrowUp: 'u', ArrowDown: 'd', ShiftLeft: 'b', ShiftRight: 'b', ArrowLeft: 'l', ArrowRight: 'r', Space: 'boost' };
 const BOOST = 1.9; // vitesse max multipliée pendant le boost
 let mode = 'map'; // map (carte d'accueil) | fall (chute vers une cabine) | fly | cabin
-let view = 'cockpit'; // cockpit | chase
+let view = 'chase'; // cockpit | chase — vue extérieure par défaut
 let near = null, inside = null, close = null;
 let look = { yaw: 0, pitch: 0, drag: false, x: 0, y: 0, last: 0 };
 
@@ -1600,6 +1602,9 @@ function tryExit() { if (mode === 'cabin') exitCabin(); else toast('Vous êtes d
 
 addEventListener('keydown', (e) => {
   if (e.repeat && ['Tab', 'Escape', 'Enter', 'NumpadEnter', 'KeyE', 'KeyR', 'KeyL'].includes(e.code)) return; // pas de répétition auto sur les bascules
+  if (e.code === 'KeyH' && !e.repeat && !(e.target.closest && e.target.closest('input, textarea'))) { // H : masquer / afficher toute l'interface (partout)
+    document.body.classList.toggle('hud-off'); e.preventDefault(); return;
+  }
   if (mode === 'map' || mode === 'fall') return; // sur la carte : on choisit un dirigeable à la souris
   if (tvOpen) { const typing = e.target.closest && e.target.closest('input, textarea'); if (e.code === 'Escape') { e.preventDefault(); closeTV(); } else if (!typing && e.code === 'ArrowRight') tvStep(1); else if (!typing && e.code === 'ArrowLeft') tvStep(-1); return; } // télé plein écran : seules ses commandes comptent
   if (e.target.closest && e.target.closest('input, textarea')) return;
@@ -1638,6 +1643,7 @@ function press(c) {
   else if (c.action === 'enter') tryEnter();
   else if (c.action === 'exit') tryExit();
   else if (c.action === 'map') goMap();
+  else if (c.action === 'hud') document.body.classList.toggle('hud-off');
 }
 canvas.addEventListener('pointerdown', (e) => {
   canvas.setPointerCapture(e.pointerId);
@@ -1815,15 +1821,18 @@ function visualSrc(v, i) {
   g.strokeStyle = 'rgba(214,222,238,.35)'; g.lineWidth = 6; g.strokeRect(w * 0.06, h * 0.06, w * 0.88, h * 0.88);
   g.beginPath(); g.arc(w / 2, h * 0.4, Math.min(w, h) * 0.22, 0, Math.PI * 2); g.stroke();
   g.fillStyle = '#eef0ff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = `400 ${Math.round(w * 0.11)}px "Akira Expanded", "Forma DJR", sans-serif`; g.fillText(v.title.toUpperCase(), w / 2, h * 0.4);
-  g.font = `600 ${Math.round(w * 0.045)}px "Forma DJR", sans-serif`; g.fillStyle = '#d6deee'; g.fillText('image à venir', w / 2, h * 0.88);
+  g.font = `800 ${Math.round(w * 0.11)}px \"owners-wide\", "forma-djr-micro", sans-serif`; g.fillText(v.title.toUpperCase(), w / 2, h * 0.4);
+  g.font = `600 ${Math.round(w * 0.045)}px "forma-djr-micro", sans-serif`; g.fillStyle = '#d6deee'; g.fillText('image à venir', w / 2, h * 0.88);
   return (v._ph = c.toDataURL('image/jpeg', 0.85));
 }
 /** Texture d'un visuel : posé sur un fond plein (les PNG transparents ne trouent pas l'écran), avec marge optionnelle `pad`. */
+const visCache = new Map(); // visuels déjà mis en page : la 2e visite d'une cabine les affiche immédiatement
 function visualTexture(v, i, fit, screenAR = 4 / 3) {
+  const key = `${visualSrc(v, i)}|${screenAR.toFixed(3)}`, cached = visCache.get(key);
+  if (cached) { const t = new THREE.CanvasTexture(cached); queueMicrotask(() => fit(cached.width, cached.height)); return t; }
   const c = document.createElement('canvas'); c.width = 4; c.height = 3;
   const tex = new THREE.CanvasTexture(c);
-  const im = new Image();
+  const im = new Image(); im.decoding = 'async';
   im.onload = () => {
     const pad = v.pad || 0, s = Math.max(1, 1024 / Math.max(im.width, im.height)); // petites images agrandies proprement
     const iw = im.width * s, ih = im.height * s, m = Math.round(Math.max(iw, ih) * pad);
@@ -1832,7 +1841,7 @@ function visualTexture(v, i, fit, screenAR = 4 / 3) {
     c.width = Math.round(W); c.height = Math.round(H);
     const g = c.getContext('2d'); g.fillStyle = v.bg || '#ffffff'; g.fillRect(0, 0, c.width, c.height);
     g.imageSmoothingQuality = 'high'; g.drawImage(im, (c.width - iw) / 2, (c.height - ih) / 2, iw, ih);
-    tex.dispose(); tex.image = c; tex.needsUpdate = true; fit(c.width, c.height); // dispose : la taille change, WebGL doit réallouer la texture
+    tex.dispose(); tex.image = c; tex.needsUpdate = true; fit(c.width, c.height); visCache.set(key, c); // dispose : la taille change, WebGL doit réallouer la texture
   };
   im.src = visualSrc(v, i);
   return tex;
@@ -1866,7 +1875,7 @@ function openContact(i) {
   const wrap = $('tvFullWrap');
   wrap.innerHTML = `<div class="tv"><div class="scr crtform boot" data-tv="${i}">
       <form id="tvMail" autocomplete="on">
-        <h3 aria-label="Écrivez-moi">Ecrivez-moi</h3> <!-- sans accent : Akira Expanded (démo) n'a pas de É -->
+        <h3>Écrivez-moi</h3> 
         <p class="who"><a href="mailto:${MAIL}">${MAIL}</a> · <a href="${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
         <div class="two"><label>Nom<input name="name" required placeholder="Votre nom"></label><label>E-mail<input name="email" type="email" required placeholder="vous@exemple.fr"></label></div>
         <label>Sujet<input name="subject" placeholder="Offre d’emploi"></label>
@@ -1955,12 +1964,12 @@ function contactScreen() {
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
   g.strokeStyle = 'rgba(200,198,250,.25)'; g.lineWidth = 6; g.strokeRect(70, 70, w - 140, h - 140);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#9d98f5'; g.shadowBlur = 24;
-  g.fillStyle = '#f1f0fe'; g.font = '400 200px "Akira Expanded", "Forma DJR", sans-serif'; g.fillText('CONTACT', w / 2, 255);
-  g.shadowBlur = 14; g.font = '600 64px "Forma DJR", sans-serif'; g.fillStyle = '#d3d1fb'; g.fillText('Bertrand Lefèvre · Creative Designer', w / 2, 420);
-  g.font = '700 92px "Forma DJR", sans-serif'; g.fillStyle = '#ffffff'; g.fillText(MAIL, w / 2, 570);
-  g.font = '600 60px "Forma DJR", sans-serif'; g.fillStyle = '#a9a5f5'; g.fillText('WhatsApp  ·  LinkedIn', w / 2, 705);
+  g.fillStyle = '#f1f0fe'; g.font = '800 200px \"owners-wide\", "forma-djr-micro", sans-serif'; g.fillText('CONTACT', w / 2, 255);
+  g.shadowBlur = 14; g.font = '600 64px "forma-djr-micro", sans-serif'; g.fillStyle = '#d3d1fb'; g.fillText('Bertrand Lefèvre · Creative Designer', w / 2, 420);
+  g.font = '700 92px "forma-djr-micro", sans-serif'; g.fillStyle = '#ffffff'; g.fillText(MAIL, w / 2, 570);
+  g.font = '600 60px "forma-djr-micro", sans-serif'; g.fillStyle = '#a9a5f5'; g.fillText('WhatsApp  ·  LinkedIn', w / 2, 705);
   g.shadowBlur = 0; g.fillStyle = '#7973ef'; g.beginPath(); g.roundRect(w / 2 - 430, 800, 860, 140, 70); g.fill();
-  g.fillStyle = '#0e0d2c'; g.font = '700 66px "Forma DJR", sans-serif'; g.fillText('▶  Cliquez pour m’écrire', w / 2, 872);
+  g.fillStyle = '#0e0d2c'; g.font = '700 66px "forma-djr-micro", sans-serif'; g.fillText('▶  Cliquez pour m’écrire', w / 2, 872);
   return c.toDataURL('image/jpeg', 0.9);
 }
 const GFX_VSLOTS = [
@@ -2003,8 +2012,8 @@ function tvPlateTexture(title, sub) {
   g.fillStyle = '#2a231e'; g.beginPath(); g.roundRect(4, 4, 504, 120, 22); g.fill();
   g.lineWidth = 6; g.strokeStyle = '#8b7a66'; g.beginPath(); g.roundRect(9, 9, 494, 110, 18); g.stroke();
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillStyle = '#efe2c8'; g.font = '400 50px "Akira Expanded", "Forma DJR", sans-serif'; g.fillText(title.toUpperCase(), 256, 54, 470);
-  g.fillStyle = '#cbbfa9'; g.font = '600 26px "Forma DJR", sans-serif'; g.fillText(sub, 256, 96, 470);
+  g.fillStyle = '#efe2c8'; g.font = '800 50px \"owners-wide\", "forma-djr-micro", sans-serif'; g.fillText(title.toUpperCase(), 256, 54, 470);
+  g.fillStyle = '#cbbfa9'; g.font = '600 26px "forma-djr-micro", sans-serif'; g.fillText(sub, 256, 96, 470);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function tvVideo(i) {
@@ -2092,8 +2101,8 @@ function signTexture(title, sub, color) {
   g.lineWidth = 9; g.strokeStyle = '#8b7a66'; g.beginPath(); g.roundRect(16, 16, 992, 224, 26); g.stroke();
   g.fillStyle = '#c9a26a'; for (const [x, y] of [[44, 44], [980, 44], [44, 212], [980, 212]]) { g.beginPath(); g.arc(x, y, 8, 0, Math.PI * 2); g.fill(); } // rivets
   g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.shadowColor = color; g.shadowBlur = 18; g.fillStyle = color; g.font = '400 92px "Akira Expanded", "Forma DJR", sans-serif'; g.fillText(title, 512, 108, 900);
-  g.shadowBlur = 0; g.fillStyle = '#efe2c8'; g.font = '600 38px "Forma DJR", sans-serif'; g.fillText(sub, 512, 190, 900);
+  g.shadowColor = color; g.shadowBlur = 18; g.fillStyle = color; g.font = '800 92px \"owners-wide\", "forma-djr-micro", sans-serif'; g.fillText(title, 512, 108, 900);
+  g.shadowBlur = 0; g.fillStyle = '#efe2c8'; g.font = '600 38px "forma-djr-micro", sans-serif'; g.fillText(sub, 512, 190, 900);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function addCabinSign(ship) {
@@ -2312,6 +2321,7 @@ function prepCabin(ship) {
 }
 function enterCabin(ship, instant = false) {
   if (mode !== 'fly') return;
+  if (!instant) return boardGlide(ship); // en vol : on glisse jusque dans sa nacelle (plus de fondu noir)
   mode = 'cabin'; P.speed = 0;
   (instant ? (cb) => cb() : fade)(() => {
     inside = ship;
@@ -2344,8 +2354,29 @@ function exitCabin() {
       const [lx, lz] = ellipseLocal(inside, P.pos), a = inside.L / 2 + 7, b = inside.R + 8, e = (lx / a) ** 2 + (lz / b) ** 2, k = 1.12 / Math.sqrt(e || 1e-4);
       const [x, z] = fromLocal(inside, lx * k, lz * k), c = inside.group.position;
       P.pos.x = x; P.pos.z = z; P.yaw = Math.atan2(-(z - c.z), x - c.x); P.speed = 0; P.turn = 0; bumpT = -99; }
-    inside = null; setCockpit(own.theme); look.yaw = 0; look.pitch = 0; mode = 'fly';
+    inside = null; setCockpit(own.theme); look.yaw = 0; look.pitch = 0; mode = 'fly'; $('cmds').classList.toggle('on', view === 'chase');
   });
+}
+
+// en vol, on touche un zeppelin : la caméra quitte ma nacelle et glisse jusque dans la sienne (même mécanique que la chute,
+// en plus court et sans son), sa cabine apparaît autour de nous au moment où l'on traverse la paroi de sa nacelle
+function boardGlide(s) {
+  if (mode !== 'fly') return;
+  // ma cabine reste affichée (et attachée à mon zeppelin) le temps d'en sortir ; la nouvelle est préparée à part
+  const oldCab = view === 'cockpit' ? cockpit.group : null; if (oldCab) cockpit = null; else { camera.remove(cockpit.group); cockpit = null; }
+  prepCabin(s); warmCabin();
+  const eye = s.group.localToWorld(s.gondolaPos.clone().add(new V3(0, 0.3, 0))), yaw = s.yaw - Math.PI / 2;
+  const endQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(BASE_PITCH, yaw, 0, 'YXZ'));
+  const p0 = camera.position.clone(), ctrl = p0.clone().lerp(eye, 0.5); // trajet direct : ni montée dans les ballons, ni plongée
+  Object.keys(keys).forEach((k) => (keys[k] = false)); P.speed = 0; P.vy = 0; $('prompt').classList.remove('on'); $('cmds').classList.remove('on');
+  fall = { d: { id: s.id, ship: s }, t: 0, t0: null, p0, q0: camera.quaternion.clone(), ctrl, eye, endQ, straight: true,
+    dur: clamp(p0.distanceTo(eye) / 24, 0.9, 1.6), quiet: true, fromFly: true, ownEye: P.pos.clone().add(new V3(0, 0.35, 0)), yawEnd: yaw, oldCab, ownYaw: P.yaw - Math.PI / 2 };
+  mode = 'fall'; document.body.classList.add('falling');
+}
+// shaders et textures de la cabine prête (invisible) compilés tout de suite : pas d'à-coup quand elle apparaît
+function warmCabin() {
+  cockpit.group.visible = true; renderer.compile(scene, camera);
+  cockpit.group.traverse((o) => { const m = o.material; if (m && m.map) renderer.initTexture(m.map); }); cockpit.group.visible = false;
 }
 
 // =====================================================================  carte en surplomb (écran d'accueil) + chute libre vers une cabine
@@ -2429,6 +2460,13 @@ const FallSound = (() => {
 })();
 
 // --- chute
+// position / orientation exactes de la caméra en vue extérieure (mêmes formules que la boucle, regard au repos)
+function chaseTarget() {
+  const c = own.group.position, fwd = new V3(Math.cos(P.yaw), 0, -Math.sin(P.yaw));
+  const pos = new V3(c.x - Math.cos(P.yaw) * 38, c.y + 11, c.z + Math.sin(P.yaw) * 38);
+  const o = new THREE.PerspectiveCamera(); o.position.copy(pos); // caméra : lookAt oriente son axe -Z (comme la vraie) o.lookAt(c.x + fwd.x * 6, c.y - 2, c.z + fwd.z * 6);
+  return { pos, q: o.quaternion.clone() };
+}
 let fall = null;
 const FALL_DUR = 2.4;
 function startFall(d) {
@@ -2436,26 +2474,26 @@ function startFall(d) {
   Wind.start();
   const toOwn = d.id === 'own', s = d.ship;
   let eye, yaw;
-  if (toOwn) { eye = P.pos.clone().add(new V3(0, 0.35, 0)); yaw = P.yaw - Math.PI / 2; }
+  let chaseQ = null;
+  if (toOwn) { const c = chaseTarget(); eye = c.pos; chaseQ = c.q; yaw = P.yaw - Math.PI / 2; } // zeppelin jaune : on arrive en vue extérieure, derrière lui
   else {
     eye = s.group.localToWorld(s.gondolaPos.clone().add(new V3(0, 0.3, 0)));
     yaw = s.yaw - Math.PI / 2; // même cap que le cockpit en cabine (axe du dirigeable)
   }
-  const endQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(BASE_PITCH, yaw, 0, 'YXZ'));
+  const endQ = chaseQ || new THREE.Quaternion().setFromEuler(new THREE.Euler(BASE_PITCH, yaw, 0, 'YXZ'));
   const fwd = new V3(-Math.sin(yaw), 0, -Math.cos(yaw));
-  // zeppelin jaune : ligne droite jusqu'au cockpit (contrôle au milieu = segment droit) ; autres : arrivée par l'arrière de la nacelle
-  const ctrl = toOwn ? camera.position.clone().lerp(eye, 0.5) : eye.clone().addScaledVector(fwd, -60).add(new V3(0, 40, 0));
+  // zeppelin jaune : grande courbe qui descend de la carte et vient se placer derrière lui ; autres : arrivée par l'arrière de la nacelle
+  const ctrl = toOwn ? eye.clone().addScaledVector(fwd, -70).add(new V3(0, 110, 0)) : eye.clone().addScaledVector(fwd, -60).add(new V3(0, 40, 0));
   if (!toOwn) { // pré-construit la cabine et compile ses shaders/textures maintenant : plus d'à-coup à l'atterrissage
-    prepCabin(s); cockpit.group.visible = true; renderer.compile(scene, camera);
-    cockpit.group.traverse((o) => { const m = o.material; if (m && m.map) renderer.initTexture(m.map); }); cockpit.group.visible = false;
-  }
-  fall = { d, t: 0, t0: null, p0: camera.position.clone(), q0: camera.quaternion.clone(), ctrl, eye, endQ, straight: toOwn };
+    prepCabin(s); warmCabin();
+  } else if (cockpit.theme !== own.theme) { removeCabinTVs(); setCockpit(own.theme); }
+  fall = { d, t: 0, t0: null, p0: camera.position.clone(), q0: camera.quaternion.clone(), ctrl, eye, endQ, straight: toOwn, chase: toOwn, yawEnd: yaw, dur: toOwn ? 2.8 : FALL_DUR };
   mode = 'fall'; document.body.classList.remove('map-on'); document.body.classList.add('falling');
 }
 const bez = (a, b, c, t, out) => out.copy(a).multiplyScalar((1 - t) * (1 - t)).addScaledVector(b, 2 * (1 - t) * t).addScaledVector(c, t * t);
 const fallLook = new THREE.PerspectiveCamera(), fp = new V3(), fa = new V3();
 function updateFall(dt) {
-  const F = fall; if (F.t0 == null) { F.t0 = performance.now(); FallSound.play(FALL_DUR); } F.t = Math.min(1, (performance.now() - F.t0) / 1000 / FALL_DUR); // horloge réelle : durée fixe même si l'affichage rame
+  const F = fall; if (F.t0 == null) { F.t0 = performance.now(); if (!F.quiet) FallSound.play(FALL_DUR); } F.t = Math.min(1, (performance.now() - F.t0) / 1000 / (F.dur || FALL_DUR)); // horloge réelle : durée fixe même si l'affichage rame
   const u = F.t, e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; // easeInOutCubic : départ et arrivée en douceur, sans à-coup
   bez(F.p0, F.ctrl, F.eye, e, fp); bez(F.p0, F.ctrl, F.eye, Math.min(1, e + 0.06), fa);
   camera.position.copy(fp);
@@ -2465,18 +2503,35 @@ function updateFall(dt) {
   if (F.straight) { // tout droit : une seule rotation continue, du regard de la carte au regard du pilote
     camera.position.copy(fp);
     camera.quaternion.copy(F.q0).slerp(F.endQ, THREE.MathUtils.smootherstep(u, 0.1, 0.95));
-    own.group.visible = camera.position.distanceTo(F.eye) > 14; // on traverse le ballon sans le voir : il disparaît juste avant
+    if (F.chase) camera.position.copy(fp); // pas de balancement : on se pose pile sur la vue extérieure
+    if (F.chase) own.group.visible = true;
+    else if (F.fromFly) { // on sort de ma nacelle : ma cabine reste autour de nous jusqu'à la paroi, puis mon zeppelin réapparaît dehors
+      const d0 = camera.position.distanceTo(F.ownEye), inOwn = d0 < 9; own.group.visible = d0 > 24; /* masqué tant qu'on peut traverser son ballon */
+      if (F.oldCab && inOwn) { camera.updateMatrixWorld(); const q = F.oldCab.quaternion.copy(camera.quaternion).invert().multiply(shipQ.setFromEuler(shipEuler.set(0, F.ownYaw, 0))); F.oldCab.position.set(0, -EYE_UP, 0).applyQuaternion(q); }
+      else if (F.oldCab) { camera.remove(F.oldCab); F.oldCab.traverse((o) => o.geometry?.dispose()); F.oldCab = null; }
+    }
+    else own.group.visible = camera.position.distanceTo(F.eye) > 14; // on traverse le ballon sans le voir : il disparaît juste avant
   } else {
   F.dir ||= fallLook.quaternion.clone(); F.dir.slerp(fallLook.quaternion, 1 - Math.exp(-dt * 6)); // direction de vol lissée
   camera.quaternion.copy(F.q0).slerp(F.dir, THREE.MathUtils.smootherstep(u, 0, 0.35)).slerp(F.endQ, THREE.MathUtils.smootherstep(u, 0.55, 1));
   }
-  scene.fog.near = THREE.MathUtils.lerp(MAP_FOG[0], FOG_NEAR, e); scene.fog.far = THREE.MathUtils.lerp(MAP_FOG[1], FOG_FAR, e);
+  if (!F.fromFly) { scene.fog.near = THREE.MathUtils.lerp(MAP_FOG[0], FOG_NEAR, e); scene.fog.far = THREE.MathUtils.lerp(MAP_FOG[1], FOG_FAR, e); }
+  // arrivée : dès qu'on passe la paroi de la nacelle, sa coque extérieure disparaît et la cabine (déjà prête) est autour de nous,
+  // fixe dans l'axe du dirigeable — plus de nacelle vide ni de cabine qui surgit à la fin
+  const s = F.d.ship, inN = !F.chase && camera.position.distanceTo(F.eye) < (s ? 8 : 14);
+  if (s) { s.gondola.visible = !inN; s.lights.forEach((l) => (l.visible = !inN)); } else if (inN) own.group.visible = false;
+  cockpit.group.visible = inN;
+  if (inN) {
+    shipEuler.set(0, F.yawEnd, 0); camera.updateMatrixWorld();
+    cockpit.group.quaternion.copy(camera.quaternion).invert().multiply(shipQ.setFromEuler(shipEuler));
+    cockpit.group.position.set(0, -EYE_UP, 0).applyQuaternion(cockpit.group.quaternion);
+  }
   if (F.t >= 1) finishFall();
 }
 function finishFall() {
   const d = fall.d; fall = null; document.body.classList.remove('falling');
   scene.fog.near = FOG_NEAR; scene.fog.far = FOG_FAR;
-  look.yaw = 0; look.pitch = 0; P.speed = 0; P.vy = 0; view = 'cockpit'; $('cmds').classList.remove('on');
+  look.yaw = 0; look.pitch = 0; P.speed = 0; P.vy = 0; view = 'chase'; $('cmds').classList.toggle('on', d.id === 'own');
   mode = 'fly';
   if (d.id !== 'own') enterCabin(d.ship, true);
 }
@@ -2486,7 +2541,7 @@ function alignMapTitle() {
   const logo = document.querySelector('#brand .logo'), hd = document.querySelector('.skymap header'), b = hd && hd.querySelector('b'); if (!logo || !b) return;
   const L = logo.getBoundingClientRect(); if (!L.height) return;
   const g = alignMapTitle.ctx || (alignMapTitle.ctx = document.createElement('canvas').getContext('2d'));
-  g.font = '400 100px "Akira Expanded"'; const m = g.measureText(b.textContent);
+  g.font = '800 100px \"owners-wide\"'; const m = g.measureText(b.textContent);
   const cap = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) / 100;
   // centré sans toucher le logo ; sur écran très étroit seulement, le titre rétrécit
   const F = Math.min(L.height / cap, ((innerWidth - 2 * (L.right + 14)) / m.width) * 100);
@@ -2503,7 +2558,7 @@ function goMap() {
       $('cabin').classList.remove('on'); $('cabin').setAttribute('aria-hidden', 'true'); document.body.classList.remove('in-cabin');
       inside.gondola.visible = true; inside.lights.forEach((l) => (l.visible = true)); inside = null; setCockpit(own.theme);
     }
-    mode = 'map'; view = 'cockpit'; $('cmds').classList.remove('on'); P.speed = 0; P.vy = 0; look.yaw = 0; look.pitch = 0;
+    mode = 'map'; view = 'chase'; $('cmds').classList.remove('on'); P.speed = 0; P.vy = 0; look.yaw = 0; look.pitch = 0;
     Object.keys(keys).forEach((k) => (keys[k] = false));
     scene.fog.near = MAP_FOG[0]; scene.fog.far = MAP_FOG[1];
     document.body.classList.add('map-on');
@@ -2751,7 +2806,7 @@ function frame() {
 }
 warmUp();
 frame();
-window.__zep = { Wind, town, ownHull, setEye(up, pitch) { EYE_UP = up; BASE_PITCH = pitch; }, state, toggle, Radio, get cockpit() { return cockpit; }, THREE, scene, camera, bloom, composer, renderer, P, ships, own, keys, enterCabin, exitCabin, get mode() { return mode; }, get near() { return near?.id || null; } };
+window.__zep = { prepCabin, setCockpit, Wind, town, ownHull, setEye(up, pitch) { EYE_UP = up; BASE_PITCH = pitch; }, state, toggle, Radio, get cockpit() { return cockpit; }, THREE, scene, camera, bloom, composer, renderer, P, ships, own, keys, enterCabin, exitCabin, get mode() { return mode; }, get near() { return near?.id || null; } };
 </script>
 </body>
 </html>
