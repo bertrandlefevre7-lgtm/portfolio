@@ -1,0 +1,9 @@
+# fichiers du dépôt à ne pas publier
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+assets/videos/convert.sh
+assets/videos/src
+assets/fonts

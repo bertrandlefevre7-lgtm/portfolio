@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers : site 100 % statique (aucun code serveur), servi depuis la racine du dépôt
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "not_found_handling": "404-page" }
+}
