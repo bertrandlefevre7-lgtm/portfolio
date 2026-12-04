@@ -301,6 +301,12 @@
   .exitBtn { display: none; position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 25; padding: 14px 34px; border-radius: 26px;
     border: 2px solid rgba(255,255,255,.85); background: rgba(10,14,40,.6); color: #fff; font: 800 15px/1 var(--display); text-transform: uppercase; letter-spacing: .06em; box-shadow: 0 4px 14px rgba(0,0,20,.35); -webkit-tap-highlight-color: transparent; }
   body.touch.in-cabin .exitBtn { display: block; }
+  .mapBtn { display: none; position: fixed; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 45; height: 44px; padding: 0 18px; border-radius: 22px;
+    border: 2px solid rgba(255,255,255,.45); background: rgba(10,14,40,.6); color: #fff; font: 800 12px/1 var(--display); text-transform: uppercase; letter-spacing: .04em;
+    box-shadow: 0 4px 14px rgba(0,0,20,.35); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  body.touch .mapBtn { display: block; }
+  body.touch.no-mapbtn .mapBtn, .hud-off .mapBtn { display: none !important; }
+  body.touch .radar { width: min(420px, calc(100vw - 210px)); } /* place pour le logo à gauche et MAP à droite */
   body.tv-open .exitBtn, .hud-off .exitBtn { display: none !important; }
   .touchpad button.on { filter: brightness(1.35); transform: scale(.94); }
   .hud-off .touchpad { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -337,6 +343,7 @@
   <div class="spotify" id="spotify" aria-label="Radio"><b><i></i>RADIO DE BORD <small>· R</small></b><div id="spotifyEmbed"></div></div>
   <div class="tvfull" id="tvFull" aria-hidden="true" role="dialog" aria-label="Vidéo"><div class="wrap" id="tvFullWrap"></div></div>
   <button type="button" class="exitBtn" id="exitBtn">EXIT</button>
+  <button type="button" class="mapBtn" id="mapBtn">MAP</button>
   <div class="touchpad" id="touchpad" aria-hidden="true">
     <div class="stick" id="stick"><span class="knob" id="knob"></span></div>
     <div class="side">
@@ -1671,9 +1678,11 @@ const stick = { on: false, x: 0, y: 0, id: null };
     if (d < inside.L / 2 + 45 && Math.abs(P.pos.y - c.y) < 40) exitCabin(); else goMap();
   });
   $('touchpad').addEventListener('contextmenu', (e) => e.preventDefault());
+  $('mapBtn').addEventListener('click', (e) => { e.stopPropagation(); goMap(); }); // MAP : retour à la carte, partout sauf sur la carte
 }
 function updateTouchpad() {
   document.body.classList.toggle('flying', mode === 'fly');
+  document.body.classList.toggle('no-mapbtn', mode === 'map' || mode === 'fall');
   const v = $('tView'), lbl = view === 'chase' ? 'cabine' : 'extérieur'; if (v.textContent !== lbl) v.textContent = lbl;
 }
 function tryEnter() {
