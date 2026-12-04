@@ -262,6 +262,13 @@
   .skymap .pin .tag em { font: 500 11px/1 var(--ui); font-style: normal; color: var(--dim); }
   @media (max-width: 900px) { .skymap footer { display: none; } }
   .skymap .pin:hover .dot, .skymap .pin:focus-visible .dot { transform: scale(1.18); }
+  /* téléphone : pastilles plus compactes ; les étiquettes sont placées sans chevauchement en JS (spreadTags) */
+  body.pins-compact .skymap .pin { width: 60px; margin: -30px 0 0 -30px; gap: 6px; }
+  body.pins-compact .skymap .pin .dot { width: 60px; height: 60px; }
+  body.pins-compact .skymap .pin .dot svg { width: 26px; }
+  body.pins-compact .skymap .pin .tag { padding: 4px 8px 5px; border-radius: 8px; transition: transform .25s ease; }
+  body.pins-compact .skymap .pin .tag b { font-size: 12px; }
+  body.pins-compact .skymap .pin .tag em { font-size: 9.5px; }
   /* lecteur Spotify de la radio : petit bandeau rétro, visible seulement radio allumée */
   .spotify { position: fixed; left: 18px; top: 62px; z-index: 15; width: min(280px, calc(100% - 36px)); padding: 12px 6px 6px; border-radius: 14px;
     background: linear-gradient(#5a524a, #3c3630); border: 2px solid #8b7a66; box-shadow: 0 12px 40px rgba(0,0,30,.5);
@@ -2501,12 +2508,45 @@ const pins = [...mapEl.querySelectorAll('.pin')], routes = mapEl.querySelector('
 routes.innerHTML = MAP_DEST.filter((d) => d.id !== 'own').map((d) => `<line data-to="${d.id}"/>`).join('');
 pins.forEach((p) => p.addEventListener('click', () => startFall(MAP_DEST.find((d) => d.id === p.dataset.dest))));
 const pinOf = (d) => (d.id === 'own' ? P.pos.clone().add(new V3(0, 6, 0)) : d.ship.group.position.clone());
+// téléphone : les étiquettes sous les zeppelins ne doivent ni se chevaucher ni couvrir une autre pastille.
+// Les pastilles restent sur leurs zeppelins ; chaque étiquette se place collée à SA pastille (dessous, dessus, à gauche, à droite
+// ou en diagonale basse) : on teste toutes les combinaisons et on garde celle qui ne chevauche rien (léger bonus « dessous » et stabilité).
+const tagPick = MAP_DEST.map(() => 0);
+const isPhone = () => innerWidth <= 760 || document.body.classList.contains('touch');
+function spreadTags(pts) {
+  const tags = pins.map((p) => p.querySelector('.tag'));
+  document.body.classList.toggle('pins-compact', isPhone());
+  if (!isPhone()) { tags.forEach((t) => { if (t.style.transform) t.style.transform = ''; }); return; }
+  const R = pins[0].querySelector('.dot').offsetWidth / 2, G = 6, HALO = R + 5, n = MAP_DEST.length, top = 92, m = 6;
+  const vis = pins.map((p) => p.style.visibility !== 'hidden');
+  const C = MAP_DEST.map((d) => pts[d.id]), W = tags.map((t) => t.offsetWidth), H = tags.map((t) => t.offsetHeight);
+  // position naturelle de l'étiquette (sous la pastille, cf. CSS) → décalages des 6 emplacements candidats
+  const cand = (i) => { const [x, y] = C[i], w = W[i], h = H[i], below = y + R + G;
+    return [[x - w / 2, below], [x - w / 2, y - R - G - h], [x - R - G - w, y - h / 2], [x + R + G, y - h / 2], [x - R * 0.7 - w, y + R * 0.7], [x + R * 0.7, y + R * 0.7]]; };
+  const CA = MAP_DEST.map((_, i) => cand(i));
+  const ov = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const rect = (i, k) => { const [l, t] = CA[i][k]; return [l - 3, t - 3, l + W[i] + 3, t + H[i] + 3]; };
+  const solo = (i, k) => { const r = rect(i, k); let s = (k === 0 ? 0 : 40) + (k === tagPick[i] ? 0 : 25); // préférence dessous + stabilité
+    for (let j = 0; j < n; j++) if (vis[j]) s += 4 * ov(r, [C[j][0] - HALO, C[j][1] - HALO, C[j][0] + HALO, C[j][1] + HALO]);
+    s += 6 * (Math.max(0, m - r[0]) + Math.max(0, r[2] - innerWidth + m)) * H[i] + 6 * (Math.max(0, top - r[1]) + Math.max(0, r[3] - innerHeight + m)) * W[i];
+    return s; };
+  const S = MAP_DEST.map((_, i) => CA[i].map((_, k) => (vis[i] ? solo(i, k) : 0)));
+  const K = 6, idx = new Array(n).fill(0); let best = Infinity, bestPick = tagPick.slice();
+  const rec = (i, acc) => { if (acc >= best) return; if (i === n) { best = acc; bestPick = idx.slice(); return; }
+    for (let k = 0; k < (vis[i] ? K : 1); k++) { let s = acc + S[i][k]; const r = rect(i, k);
+      for (let j = 0; j < i; j++) if (vis[j]) s += 8 * ov(r, rect(j, idx[j]));
+      idx[i] = k; rec(i + 1, s); } };
+  rec(0, 0);
+  bestPick.forEach((k, i) => { tagPick[i] = k; const dx = CA[i][k][0] - CA[i][0][0], dy = CA[i][k][1] - CA[i][0][1];
+    tags[i].style.transform = dx || dy ? `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)` : ''; });
+}
 function updateMapPins() {
   const pts = {};
   MAP_DEST.forEach((d, i) => {
     const v = pinOf(d).project(camera), x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight;
     pins[i].style.transform = `translate(${x}px, ${y}px)`; pins[i].style.visibility = v.z < 1 ? 'visible' : 'hidden'; pts[d.id] = [x, y];
   });
+  spreadTags(pts);
   routes.querySelectorAll('line').forEach((l) => { const a = pts.own, b = pts[l.dataset.to]; l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]); });
 }
 
